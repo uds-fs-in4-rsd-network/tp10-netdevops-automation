@@ -1,0 +1,22 @@
+- name: Configuration de base idempotente
+  hosts: routeurs
+  gather_facts: false
+  tasks:
+    - name: Verifier la description actuelle de eth3
+      command: vtysh -c "show running-config"
+      register: run_conf
+      changed_when: false
+
+    - name: Appliquer description Gere par Ansible - TP10 sur eth3
+      command: vtysh -c "conf t" -c "int eth3" -c "description Gere par Ansible - TP10"
+      when: "'description Gere par Ansible - TP10' not in run_conf.stdout"
+
+    - name: Verifier que le processus OSPF est actif
+      command: vtysh -c "show ip ospf"
+      register: ospf
+      changed_when: false
+
+    - name: Alerter si OSPF est absent
+      fail:
+        msg: "OSPF inactif sur {{ inventory_hostname }}"
+      when: "'Routing Process' not in ospf.stdout"

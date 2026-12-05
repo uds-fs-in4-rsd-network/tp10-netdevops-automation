@@ -1,0 +1,10 @@
+all:
+  children:
+    routeurs:
+      hosts:
+        r1: { ansible_host: clab-tp5-r1 }
+        r2: { ansible_host: clab-tp5-r2 }
+        r3: { ansible_host: clab-tp5-r3 }
+        r4: { ansible_host: clab-tp5-r4 }
+      vars:
+        ansible_connection: docker

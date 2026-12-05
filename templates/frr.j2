@@ -1,0 +1,13 @@
+frr defaults traditional
+hostname {{ routeur.nom | upper }}
+!
+{% for i in routeur.interfaces %}
+interface {{ i.nom }}
+ ip address {{ i.ip }}
+ ip ospf area {{ i.aire }}
+{% if i.passive is defined and i.passive %} ip ospf passive{% endif %}
+!
+{% endfor %}
+router ospf
+ ospf router-id {{ routeur.router_id }}
+!

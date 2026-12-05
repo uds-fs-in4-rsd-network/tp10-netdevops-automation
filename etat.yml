@@ -1,0 +1,11 @@
+- name: Collecte de l'etat OSPF
+  hosts: routeurs
+  gather_facts: false
+  tasks:
+    - name: Recuperer les voisins OSPF
+      command: vtysh -c "show ip ospf neighbor"
+      changed_when: false
+      register: resultat
+    - name: Afficher le resultat
+      debug:
+        var: resultat.stdout_lines
